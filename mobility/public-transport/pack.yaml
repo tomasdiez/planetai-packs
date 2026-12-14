@@ -1,0 +1,32 @@
+id: mobility-transit
+name: "Movilidad · Transporte público (todos los modos)"
+description: "Paradas, recorridos y salidas en día hábil de todos los modos a 800 m, según el GTFS de la ciudad (Mobility Database, o DTPM en Santiago) y OpenStreetMap."
+version: 0.2.0
+author: planetai-packs (Tomas, Fab City)
+attribution: "GTFS of the transit agency (Mobility Database); © OpenStreetMap contributors"
+kind: code
+domain: place
+requires: { node: ">=0.76.0" }
+needs: ["files.mobilitydatabase.org", "www.dtpm.cl (Santiago)", "the city's GTFS host", "overpass.private.coffee"]
+env:
+  - "# Movilidad · Transporte público (todos los modos): radio en metros alrededor del nodo"
+  - "TRANSIT_RADIUS_M=800"
+  - "# Transporte publico: URL directa de un GTFS .zip (vacio = buscarlo solo)"
+  - "GTFS_URL="
+  - "# Transporte publico: pagina que enlaza el GTFS vigente (vacio = buscarlo solo; Santiago usa DTPM)"
+  - "GTFS_PAGE="
+
+sections:
+  - id: mobility-transit
+    stage: observe
+    title: { en: "Public transport within a 10-minute walk", id: "Public transport within a 10-minute walk", es: "Transporte público a 10 minutos a pie" }
+    order: 67
+    wall: true
+    note: { en: "Stops, routes and weekday departures of every mode within 800 m, from the city's GTFS timetable (Mobility Database, or DTPM in Santiago) and OpenStreetMap.", id: "Stops, routes and weekday departures of every mode within 800 m, from the city's GTFS timetable (Mobility Database, or DTPM in Santiago) and OpenStreetMap.", es: "Paradas, recorridos y salidas en día hábil de todos los modos a 800 m, según el GTFS de la ciudad (Mobility Database, o DTPM en Santiago) y OpenStreetMap." }
+    readouts:
+      - { metric: stops_near, sensor_id: transit-gtfs, unit: "paradas", dp: 0, label: { en: "stops within 800 m", id: "stops within 800 m", es: "paradas a 800 m" } }
+      - { metric: nearest_stop_m, sensor_id: transit-gtfs, unit: "m", dp: 0, label: { en: "nearest stop", id: "nearest stop", es: "parada más cercana" } }
+      - { metric: routes_near, sensor_id: transit-gtfs, unit: "recorridos", dp: 0, label: { en: "routes that stop here", id: "routes that stop here", es: "recorridos que paran aquí" } }
+      - { metric: weekday_departures_near, sensor_id: transit-gtfs, unit: "por día", dp: 0, label: { en: "weekday departures", id: "weekday departures", es: "salidas en día hábil" } }
+      - { metric: peak_hour_departures, sensor_id: transit-gtfs, unit: "por hora", dp: 0, label: { en: "departures in the busiest hour", id: "departures in the busiest hour", es: "salidas en la hora punta" } }
+      - { metric: stops_step_free_pct, sensor_id: transit-gtfs, unit: "%", dp: 0, label: { en: "step-free stops (GTFS)", id: "step-free stops (GTFS)", es: "paradas accesibles (GTFS)" } }

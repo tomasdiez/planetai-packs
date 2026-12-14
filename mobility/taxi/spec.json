@@ -1,0 +1,14 @@
+{
+ "items": [
+  {
+   "key": "taxi_stands",
+   "select": "nwr[amenity=taxi]",
+   "measure": "count",
+   "draw": true,
+   "label": "taxi_stand"
+  }
+ ],
+ "engine": "osm",
+ "radius": 2000,
+ "radius_env": "TAXI_RADIUS_M"
+}
