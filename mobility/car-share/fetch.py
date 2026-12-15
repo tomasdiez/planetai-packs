@@ -1,4 +1,4 @@
-"""Movilidad · Autos compartidos: downloads open data and writes summary.json + layer.geojson.
+"""Mobility · Car sharing: downloads open data and writes summary.json + layer.geojson.
 Run: planetai run mobility-car-share fetch"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))

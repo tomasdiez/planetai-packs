@@ -1,4 +1,4 @@
-"""Movilidad · Carga y logística de última milla: downloads open data and writes summary.json + layer.geojson.
+"""Mobility · Freight and last-mile logistics: downloads open data and writes summary.json + layer.geojson.
 Run: planetai run mobility-freight fetch"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))

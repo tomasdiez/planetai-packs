@@ -1,22 +1,22 @@
-# Movilidad · Metro, tren y tranvía
+# Mobility · Metro, rail and tram
 
-`mobility-rail` · motor `transit` · fuente: GTFS of the transit agency (Mobility Database); © OpenStreetMap contributors
+`mobility-rail` · engine `transit` · source: GTFS of the transit agency (Mobility Database); © OpenStreetMap contributors
 
-Transporte ferroviario a 1,5 km: estaciones, líneas y salidas en día hábil según GTFS, y estaciones y accesos según OpenStreetMap.
+High-capacity rail within 1.5 km: stations, lines and weekday departures from GTFS, and stations and entrances from OpenStreetMap.
 
-**Indicadores**
+**Readouts**
 
-- estaciones a 1,5 km (estaciones) — `stops_near`
-- estación más cercana (m) — `nearest_stop_m`
-- líneas (líneas) — `routes_near`
-- salidas en la hora punta (por hora) — `peak_hour_departures`
+- stations within 1.5 km (stations) — `stops_near`
+- nearest station (m) — `nearest_stop_m`
+- lines (lines) — `routes_near`
+- departures in the busiest hour (per hour) — `peak_hour_departures`
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/rail-metro
 ```
 
-**Ajustes** (en `~/planetai/.env`): `RAIL_RADIUS_M`
+**Settings** (in `~/planetai/.env`): `RAIL_RADIUS_M`
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`

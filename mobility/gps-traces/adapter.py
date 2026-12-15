@@ -1,4 +1,4 @@
-"""osm-traces: entrega al nodo el resumen del ultimo mapa de calor (no descarga nada; eso lo hace heatmap.py)."""
+"""osm-traces: hands the node the summary of the last heatmap (downloads nothing; heatmap.py does that)."""
 import datetime as dt, json, os
 
 

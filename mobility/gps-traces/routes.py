@@ -1,4 +1,4 @@
-"""osm-traces: sirve el mapa de calor y su resumen desde el propio nodo."""
+"""osm-traces: serves the heatmap and its summary from the node itself."""
 import json, os
 from fastapi import APIRouter
 from fastapi.responses import HTMLResponse, JSONResponse
@@ -14,7 +14,7 @@ def _dir():
 def summary():
     p = os.path.join(_dir(), "summary.json")
     if not os.path.exists(p):
-        return JSONResponse({"error": "sin datos: planetai run osm-traces heatmap"}, status_code=404)
+        return JSONResponse({"error": "no data yet: planetai run osm-traces heatmap"}, status_code=404)
     return json.load(open(p))
 
 
@@ -22,9 +22,9 @@ def summary():
 def heatmap():
     p = os.path.join(_dir(), "heatmap.html")
     if not os.path.exists(p):
-        return JSONResponse({"error": "sin mapa: planetai run osm-traces heatmap"}, status_code=404)
+        return JSONResponse({"error": "no map yet: planetai run osm-traces heatmap"}, status_code=404)
     html = open(p, encoding="utf-8").read()
-    # mapas viejos usaban CARTO, que ahora pide clave: se sirve con el fondo de Esri
+    # older maps used CARTO tiles, which now need a key: serve them with the Esri basemap
     html = (html.replace("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png",
                          "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Dark_Gray_Base/MapServer/tile/{z}/{y}/{x}")
                 .replace("© OpenStreetMap © CARTO", "Tiles © Esri").replace("maxZoom:19", "maxZoom:16"))
@@ -35,5 +35,5 @@ def heatmap():
 def cells():
     p = os.path.join(_dir(), "cells.json")
     if not os.path.exists(p):
-        return JSONResponse({"error": "sin datos: planetai run osm-traces heatmap"}, status_code=404)
+        return JSONResponse({"error": "no data yet: planetai run osm-traces heatmap"}, status_code=404)
     return json.load(open(p))

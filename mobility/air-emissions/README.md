@@ -1,21 +1,21 @@
-# Movilidad · Aire y tráfico
+# Mobility · Air and traffic
 
-`mobility-air` · motor `air` · fuente: Open-Meteo Air Quality, CAMS (CC BY 4.0)
+`mobility-air` · engine `air` · source: Open-Meteo Air Quality, CAMS (CC BY 4.0)
 
-Dióxido de nitrógeno, material particulado y monóxido de carbono en este nodo durante los últimos 7 días, del modelo CAMS vía Open-Meteo. Es un modelo, no una medición aquí.
+Nitrogen dioxide, particles and carbon monoxide at this node over the last 7 days, from the CAMS model via Open-Meteo. A model, not a measurement here.
 
-**Indicadores**
+**Readouts**
 
-- NO₂, promedio 7 días (µg/m³) — `no2_7d_mean_ugm3`
-- PM2,5, promedio 7 días (µg/m³) — `pm25_7d_mean_ugm3`
-- horas sobre la guía diaria OMS de NO₂ (25) (horas) — `no2_over_who_daily_hours`
+- NO₂, 7-day mean (µg/m³) — `no2_7d_mean_ugm3`
+- PM2.5, 7-day mean (µg/m³) — `pm25_7d_mean_ugm3`
+- hours above the WHO NO₂ daily guideline (25) (hours) — `no2_over_who_daily_hours`
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/air-emissions
 ```
 
-**Ajustes** (en `~/planetai/.env`): ninguno
+**Settings** (in `~/planetai/.env`): none
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`

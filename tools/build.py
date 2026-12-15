@@ -30,9 +30,9 @@ def lab(en, es):
 def yaml_for(p, order):
     env = []
     if p.get("radius_env"):
-        env += [f"# {p['name']}: radio en metros alrededor del nodo", f"{p['radius_env']}={p['radius']}"]
+        env += [f"# {p['name']}: radius in metres around the node", f"{p['radius_env']}={p['radius']}"]
     env += p.get("extra_env", [])
-    out = [f"id: {p['id']}", f"name: {q(p['name'])}", f"description: {q(p['note'][1])}", "version: 0.2.0",
+    out = [f"id: {p['id']}", f"name: {q(p['name'])}", f"description: {q(p['note'][0])}", "version: 0.2.0",
            "author: planetai-packs (Tomas, Fab City)", f"attribution: {q(ATTRIB[p['engine']])}",
            "kind: code", "domain: place", 'requires: { node: ">=0.76.0" }',
            "needs: [" + ", ".join(q(n) for n in NEEDS[p["engine"]]) + "]"]
@@ -66,23 +66,23 @@ _engine.run({id!r}, json.load(open(os.path.join(HERE, "spec.json"))))
 
 README = """# {name}
 
-`{id}` · motor `{engine}` · fuente: {attrib}
+`{id}` · engine `{engine}` · source: {attrib}
 
-{note_es}
+{note}
 
-**Indicadores**
+**Readouts**
 
 {rows}
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/{slug}
 ```
 
-**Ajustes** (en `~/planetai/.env`): {env}
+**Settings** (in `~/planetai/.env`): {env}
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`
 """
 
 
@@ -103,13 +103,13 @@ def build():
         open(os.path.join(d, "adapter.py"), "w").write(ADAPTER.format(name=p["name"], id=p["id"], sensor=p["sensor"], licence=lic))
         open(os.path.join(d, "fetch.py"), "w").write(FETCH.format(name=p["name"], id=p["id"]))
         # _ppk.py and _engine.py are not kept in the repo: install.sh copies them from tools/ (see helpers())
-        rows = "\n".join(f"- {es} ({unit}) — `{key}`" for key, unit, dp, en, es in p["readouts"])
-        env = ", ".join(f"`{p['radius_env']}`" for _ in [0] if p.get("radius_env")) or "ninguno"
+        rows = "\n".join(f"- {en} ({unit}) — `{key}`" for key, unit, dp, en, es in p["readouts"])
+        env = ", ".join(f"`{p['radius_env']}`" for _ in [0] if p.get("radius_env")) or "none"
         extra = [e.split("=")[0] for e in p.get("extra_env", []) if not e.startswith("#")]
         if extra:
             env += ", " + ", ".join(f"`{e}`" for e in extra)
         open(os.path.join(d, "README.md"), "w").write(README.format(
-            name=p["name"], id=p["id"], engine=p["engine"], attrib=ATTRIB[p["engine"]], note_es=p["note"][1],
+            name=p["name"], id=p["id"], engine=p["engine"], attrib=ATTRIB[p["engine"]], note=p["note"][0],
             rows=rows, slug=p["slug"], env=env))
         print(f"built mobility/{p['slug']:18s} {p['id']:26s} {p['engine']}")
 

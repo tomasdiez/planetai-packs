@@ -1,4 +1,4 @@
-"""Movilidad · Running y senderos: downloads open data and writes summary.json + layer.geojson.
+"""Mobility · Running and trails: downloads open data and writes summary.json + layer.geojson.
 Run: planetai run mobility-running fetch"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))

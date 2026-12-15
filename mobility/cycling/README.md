@@ -1,23 +1,23 @@
-# Movilidad · Ciclismo
+# Mobility · Cycling
 
-`mobility-cycling` · motor `osm` · fuente: © OpenStreetMap contributors (ODbL)
+`mobility-cycling` · engine `osm` · source: © OpenStreetMap contributors (ODbL)
 
-Infraestructura ciclista mapeada en OpenStreetMap a 3 km de este nodo.
+Bike infrastructure mapped in OpenStreetMap within 3 km of this node.
 
-**Indicadores**
+**Readouts**
 
-- ciclovías (km) — `cycleway_km`
-- ciclovías segregadas (km) — `cycle_track_km`
-- ciclovías por km² (km/km²) — `cycleway_km_per_km2`
-- cupos de estacionamiento (cupos) — `bike_parking_capacity`
-- puntos de reparación (puntos) — `repair_stations`
+- bike lanes and tracks (km) — `cycleway_km`
+- segregated tracks (km) — `cycle_track_km`
+- bike lanes per km² (km/km²) — `cycleway_km_per_km2`
+- bike parking spaces (spaces) — `bike_parking_capacity`
+- repair stations (points) — `repair_stations`
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/cycling
 ```
 
-**Ajustes** (en `~/planetai/.env`): `CYCLING_RADIUS_M`
+**Settings** (in `~/planetai/.env`): `CYCLING_RADIUS_M`
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`

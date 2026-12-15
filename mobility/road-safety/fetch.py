@@ -1,4 +1,4 @@
-"""Movilidad · Seguridad vial: downloads open data and writes summary.json + layer.geojson.
+"""Mobility · Road safety: downloads open data and writes summary.json + layer.geojson.
 Run: planetai run mobility-road-safety fetch"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))

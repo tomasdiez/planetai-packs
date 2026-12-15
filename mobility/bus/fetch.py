@@ -1,4 +1,4 @@
-"""Movilidad · Buses: downloads open data and writes summary.json + layer.geojson.
+"""Mobility · Buses: downloads open data and writes summary.json + layer.geojson.
 Run: planetai run mobility-bus fetch"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))

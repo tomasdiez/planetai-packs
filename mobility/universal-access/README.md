@@ -1,22 +1,22 @@
-# Movilidad · Accesibilidad universal
+# Mobility · Universal access
 
-`mobility-access` · motor `osm` · fuente: © OpenStreetMap contributors (ODbL)
+`mobility-access` · engine `osm` · source: © OpenStreetMap contributors (ODbL)
 
-Acceso en silla de ruedas, soleras rebajadas, pavimento podotáctil y ascensores mapeados en OpenStreetMap a 1,5 km.
+Wheelchair access, lowered kerbs, tactile paving and lifts mapped in OpenStreetMap within 1.5 km.
 
-**Indicadores**
+**Readouts**
 
-- lugares accesibles en silla de ruedas (de los mapeados) (%) — `places_wheelchair_ok_pct`
-- soleras rebajadas (soleras) — `lowered_kerbs`
-- pavimento podotáctil (puntos) — `tactile_paving`
-- paraderos marcados accesibles (%) — `bus_stops_wheelchair_pct`
+- places accessible in a wheelchair (of those mapped) (%) — `places_wheelchair_ok_pct`
+- lowered kerbs (kerbs) — `lowered_kerbs`
+- tactile paving (points) — `tactile_paving`
+- bus stops marked accessible (%) — `bus_stops_wheelchair_pct`
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/universal-access
 ```
 
-**Ajustes** (en `~/planetai/.env`): `ACCESS_OSM_RADIUS_M`
+**Settings** (in `~/planetai/.env`): `ACCESS_OSM_RADIUS_M`
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`

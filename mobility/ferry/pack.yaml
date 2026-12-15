@@ -1,6 +1,6 @@
 id: mobility-ferry
-name: "Movilidad · Transporte fluvial y marítimo"
-description: "Muelles, rutas y salidas de ferris a 5 km, según GTFS y OpenStreetMap."
+name: "Mobility · Ferries and water transport"
+description: "Ferry piers, routes and departures within 5 km, from GTFS and OpenStreetMap."
 version: 0.2.0
 author: planetai-packs (Tomas, Fab City)
 attribution: "GTFS of the transit agency (Mobility Database); © OpenStreetMap contributors"
@@ -9,7 +9,7 @@ domain: place
 requires: { node: ">=0.76.0" }
 needs: ["files.mobilitydatabase.org", "www.dtpm.cl (Santiago)", "the city's GTFS host", "overpass.private.coffee"]
 env:
-  - "# Movilidad · Transporte fluvial y marítimo: radio en metros alrededor del nodo"
+  - "# Mobility · Ferries and water transport: radius in metres around the node"
   - "FERRY_RADIUS_M=5000"
 
 sections:
@@ -20,6 +20,6 @@ sections:
     wall: true
     note: { en: "Ferry piers, routes and departures within 5 km, from GTFS and OpenStreetMap.", id: "Ferry piers, routes and departures within 5 km, from GTFS and OpenStreetMap.", es: "Muelles, rutas y salidas de ferris a 5 km, según GTFS y OpenStreetMap." }
     readouts:
-      - { metric: osm_ferry_terminals, sensor_id: ferry-gtfs, unit: "muelles", dp: 0, label: { en: "ferry terminals", id: "ferry terminals", es: "terminales de ferry" } }
-      - { metric: osm_ferry_routes, sensor_id: ferry-gtfs, unit: "rutas", dp: 0, label: { en: "ferry routes", id: "ferry routes", es: "rutas de ferry" } }
-      - { metric: weekday_departures_near, sensor_id: ferry-gtfs, unit: "por día", dp: 0, label: { en: "weekday departures (GTFS)", id: "weekday departures (GTFS)", es: "salidas en día hábil (GTFS)" } }
+      - { metric: osm_ferry_terminals, sensor_id: ferry-gtfs, unit: "terminals", dp: 0, label: { en: "ferry terminals", id: "ferry terminals", es: "terminales de ferry" } }
+      - { metric: osm_ferry_routes, sensor_id: ferry-gtfs, unit: "routes", dp: 0, label: { en: "ferry routes", id: "ferry routes", es: "rutas de ferry" } }
+      - { metric: weekday_departures_near, sensor_id: ferry-gtfs, unit: "per day", dp: 0, label: { en: "weekday departures (GTFS)", id: "weekday departures (GTFS)", es: "salidas en día hábil (GTFS)" } }

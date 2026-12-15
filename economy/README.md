@@ -1,3 +1,3 @@
-# economy
+# economy · Economy
 
-Próximamente. Ideas y fuentes bienvenidas: abre un issue.
+Coming soon. Ideas and data sources are welcome: open an issue.

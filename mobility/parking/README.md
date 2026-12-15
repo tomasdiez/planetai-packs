@@ -1,22 +1,22 @@
-# Movilidad · Estacionamientos
+# Mobility · Parking
 
-`mobility-parking` · motor `osm` · fuente: © OpenStreetMap contributors (ODbL)
+`mobility-parking` · engine `osm` · source: © OpenStreetMap contributors (ODbL)
 
-Estacionamientos, su capacidad y el estacionamiento en la calle mapeados en OpenStreetMap a 2 km.
+Car parks, their capacity and kerbside parking mapped in OpenStreetMap within 2 km.
 
-**Indicadores**
+**Readouts**
 
-- estacionamientos (sitios) — `car_parks`
-- cupos mapeados (cupos) — `parking_capacity`
-- superficie de estacionamientos (ha) — `surface_parking_ha`
-- estacionamiento en la calle (km) — `street_parking_km`
+- car parks (sites) — `car_parks`
+- mapped capacity (spaces) — `parking_capacity`
+- surface parking area (ha) — `surface_parking_ha`
+- kerbside parking (km) — `street_parking_km`
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/parking
 ```
 
-**Ajustes** (en `~/planetai/.env`): `PARKING_RADIUS_M`
+**Settings** (in `~/planetai/.env`): `PARKING_RADIUS_M`
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`

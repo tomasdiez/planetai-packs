@@ -1,19 +1,19 @@
-# Movilidad · Taxis
+# Mobility · Taxis
 
-`mobility-taxi` · motor `osm` · fuente: © OpenStreetMap contributors (ODbL)
+`mobility-taxi` · engine `osm` · source: © OpenStreetMap contributors (ODbL)
 
-Paraderos de taxis mapeados en OpenStreetMap a 2 km. No existen datos abiertos globales de viajes en taxi o aplicaciones.
+Taxi stands mapped in OpenStreetMap within 2 km. There is no open global data on taxi or ride-hailing trips.
 
-**Indicadores**
+**Readouts**
 
-- paraderos de taxis (paraderos) — `taxi_stands`
+- taxi stands (stands) — `taxi_stands`
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/taxi
 ```
 
-**Ajustes** (en `~/planetai/.env`): `TAXI_RADIUS_M`
+**Settings** (in `~/planetai/.env`): `TAXI_RADIUS_M`
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`

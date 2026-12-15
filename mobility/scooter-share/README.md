@@ -1,20 +1,20 @@
-# Movilidad · Scooters y motos compartidas
+# Mobility · Shared scooters and mopeds
 
-`mobility-scooter-share` · motor `gbfs` · fuente: GBFS feeds of each operator (MobilityData catalogue); © OpenStreetMap contributors
+`mobility-scooter-share` · engine `gbfs` · source: GBFS feeds of each operator (MobilityData catalogue); © OpenStreetMap contributors
 
-Scooters y motos eléctricas compartidas a 1 km, desde feeds GBFS abiertos (Lime, Bird, Dott, Voi, Bolt, Cooltra y otros, donde los publican).
+Shared standing and seated e-scooters and mopeds within 1 km, from open GBFS feeds (Lime, Bird, Dott, Voi, Bolt, Cooltra and others where they publish).
 
-**Indicadores**
+**Readouts**
 
-- scooters y motos ahora (vehículos) — `vehicles_available_now`
-- operadores (operadores) — `operators_near`
+- scooters and mopeds now (vehicles) — `vehicles_available_now`
+- operators (operators) — `operators_near`
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/scooter-share
 ```
 
-**Ajustes** (en `~/planetai/.env`): `SCOOTERSHARE_RADIUS_M`
+**Settings** (in `~/planetai/.env`): `SCOOTERSHARE_RADIUS_M`
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`

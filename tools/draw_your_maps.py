@@ -1,5 +1,5 @@
-"""Dibuja las capas de los planetai-packs en Place -> Map -> Your maps del nodo.
-Corre en el PC (fuera del contenedor). Lee ADMIN_TOKEN de ~/planetai/.env; el token no sale del equipo."""
+"""Draws the planetai-packs layers in the node's Place -> Map -> Your maps.
+Runs on the host (outside the container). Reads ADMIN_TOKEN from ~/planetai/.env; the token never leaves the machine."""
 import glob, json, math, os, sys, urllib.parse, urllib.request
 
 HOME = os.path.expanduser(os.environ.get("PLANETAI_HOME", "~/planetai"))
@@ -61,10 +61,17 @@ def ribbon(coords, w=5.0, keep=60):
 try:
     g = call("GET", "/place/maps")
 except Exception as e:
-    sys.exit(f"No pude hablar con el nodo en {BASE} ({e}). ¿Está encendido? Prueba: planetai status")
+    sys.exit(f"Could not reach the node at {BASE} ({e}). Is it running? Try: planetai status")
 pal = g.get("palette") or {"1": 1, "2": 2, "3": 3, "4": 4}
 keys = range(len(pal)) if isinstance(pal, list) else pal.keys()
 pal = sorted(n for n in map(int, keys) if n > 0)
+
+# maps drawn by version 0.2 had Spanish names ("Movilidad · ..."): remove them once
+for old in [m for m in g.get("maps", []) if str(m.get("name", "")).startswith("Movilidad · ")]:
+    try:
+        call("DELETE", f"/place/maps/{old['id']}?confirm={urllib.parse.quote(old['name'])}&actor={ACTOR}")
+    except Exception as e:
+        print("  could not remove", old["name"], e)
 
 for path in sorted(glob.glob(os.path.join(HOME, "out", "planetai-packs", "*", NODE, "layer.geojson"))):
     pack = path.split(os.sep)[-3]
@@ -98,4 +105,4 @@ for path in sorted(glob.glob(os.path.join(HOME, "out", "planetai-packs", "*", NO
             n += 1
         except Exception as e:
             print("  error:", e)
-    print(f"{name}: {n} de {len(feats)} elementos en Place -> Map -> Your maps")
+    print(f"{name}: {n} of {len(feats)} features in Place -> Map -> Your maps")

@@ -1,6 +1,6 @@
 id: osm-traces
 name: "routes_cyclist&running"
-description: Mapa de calor de trazas GPS publicas subidas a OpenStreetMap alrededor del nodo.
+description: Heatmap of public GPS traces uploaded to OpenStreetMap around the node.
 version: 0.1.0
 author: Tomas (Fab City)
 attribution: "GPS traces (c) OpenStreetMap contributors, ODbL 1.0"
@@ -9,14 +9,14 @@ domain: place
 requires: { node: ">=0.76.0" }
 needs: [api.openstreetmap.org]
 env:
-  - "# Radio en km alrededor del nodo"
+  - "# Radius in km around the node"
   - "OSMTR_RADIUS_KM=3"
-  - "# Paginas de 5000 puntos a pedir como maximo"
+  - "# Maximum number of 5000-point pages to request"
   - "OSMTR_PAGES=40"
 share:
   open: [/osm-traces, /osm-traces/map]
 
-# Una banda en el dashboard (Now), con los numeros que deja `planetai run osm-traces heatmap`.
+# A band on the dashboard (Now), with the numbers left by `planetai run osm-traces heatmap`.
 sections:
   - id: osm-traces
     stage: observe
@@ -28,9 +28,9 @@ sections:
       id: Jejak GPS publik yang diunggah orang ke OpenStreetMap dalam persegi 6 km di sekitar node ini. Pelari, pesepeda, pejalan kaki dan sebagian pengemudi, bercampur. Peta ada di /osm-traces/map.
       es: Trazas GPS públicas que la gente subió a OpenStreetMap en un cuadrado de 6 km alrededor de este nodo. Corredores, ciclistas, caminantes y algunos conductores, mezclados. El mapa está en /osm-traces/map.
     readouts:
-      - { metric: gps_points, sensor_id: osm-traces-scl, unit: puntos, dp: 0,
+      - { metric: gps_points, sensor_id: osm-traces-scl, unit: points, dp: 0,
           label: { en: GPS points, id: titik GPS, es: puntos GPS } }
-      - { metric: gps_traces, sensor_id: osm-traces-scl, unit: trazas, dp: 0,
+      - { metric: gps_traces, sensor_id: osm-traces-scl, unit: traces, dp: 0,
           label: { en: traces, id: jejak, es: trazas } }
       - { metric: gps_points_per_km2, sensor_id: osm-traces-scl, unit: /km², dp: 0,
           label: { en: GPS points per km², id: titik GPS per km², es: puntos GPS por km² } }

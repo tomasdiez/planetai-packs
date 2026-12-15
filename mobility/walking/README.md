@@ -1,23 +1,23 @@
-# Movilidad · Caminata y espacio peatonal
+# Mobility · Walking and pedestrian space
 
-`mobility-walking` · motor `osm` · fuente: © OpenStreetMap contributors (ODbL)
+`mobility-walking` · engine `osm` · source: © OpenStreetMap contributors (ODbL)
 
-La red peatonal mapeada en OpenStreetMap a 1,5 km de este nodo.
+The pedestrian network mapped in OpenStreetMap within 1.5 km of this node.
 
-**Indicadores**
+**Readouts**
 
-- cruces por km² (por km²) — `crossings_per_km2`
-- red peatonal por km² (km/km²) — `walk_network_km_per_km2`
-- calles peatonales y de convivencia (km) — `pedestrian_street_km`
-- cruces con semáforo (cruces) — `signal_crossings`
-- bancas (bancas) — `benches`
+- crossings per km² (per km²) — `crossings_per_km2`
+- pedestrian network per km² (km/km²) — `walk_network_km_per_km2`
+- pedestrian and shared streets (km) — `pedestrian_street_km`
+- crossings with signals (crossings) — `signal_crossings`
+- benches (benches) — `benches`
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/walking
 ```
 
-**Ajustes** (en `~/planetai/.env`): `WALKING_RADIUS_M`
+**Settings** (in `~/planetai/.env`): `WALKING_RADIUS_M`
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`

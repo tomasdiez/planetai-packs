@@ -1,4 +1,4 @@
-"""Movilidad · Estacionamientos: downloads open data and writes summary.json + layer.geojson.
+"""Mobility · Parking: downloads open data and writes summary.json + layer.geojson.
 Run: planetai run mobility-parking fetch"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))

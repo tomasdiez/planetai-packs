@@ -1,71 +1,71 @@
-# Movilidad
+# Mobility
 
-25 packs, uno por subcategoría. Cada uno se instala solo, o toda la categoría de una vez. Todos funcionan en cualquier ciudad del mundo porque usan fuentes globales y abiertas; donde existe una fuente local mejor (DTPM en Santiago) la usan solos.
+25 packs, one per subcategory. Each one installs on its own, or the whole category at once. They all work in any city in the world because they use global open sources; where a better local source exists (DTPM in Santiago) they use it automatically.
 
 ```bash
-# toda la categoría
+# the whole category
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility
-# uno o varios packs
+# one or several packs
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/bike-share mobility/bus
 ```
 
-## De dónde sale la lista
+## Where the list comes from
 
-Las subcategorías juntan lo que miden los marcos internacionales de movilidad urbana y los tableros de ciudades con buen desglose:
+The subcategories bring together what international urban-mobility frameworks and city dashboards with a good breakdown measure:
 
-- **Indicadores**: SUMI (Sustainable Urban Mobility Indicators, Comisión Europea), Urban Mobility Indicators de la red TEN-T, guías temáticas SUMP, ISO 37120 / 37122 (ciudades sostenibles e inteligentes), ODS 11.2.1 (acceso al transporte público).
-- **Organizaciones**: ITDP, ITF/OCDE (nueva movilidad), NUMO (movilidad compartida), Copenhagenize (ciclismo), Walk Score.
-- **Ciudades**: Londres, París, Barcelona, Bogotá, Helsinki, Singapur y Santiago.
+- **Indicators**: SUMI (Sustainable Urban Mobility Indicators, European Commission), the TEN-T Urban Mobility Indicators, the SUMP topic guides, ISO 37120 / 37122 (sustainable and smart cities), SDG 11.2.1 (access to public transport).
+- **Organisations**: ITDP, ITF/OECD (new mobility), NUMO (shared mobility), Copenhagenize (cycling), Walk Score.
+- **Cities**: London, Paris, Barcelona, Bogotá, Helsinki, Singapore and Santiago.
 
 ## Packs
 
-| Grupo | Carpeta | id | Qué mide | Fuente |
+| Group | Folder | id | What it measures | Source |
 |---|---|---|---|---|
-| Modos activos | [walking](walking/) | `mobility-walking` | veredas, calles peatonales, cruces por km², bancas | OSM |
-| | [running](running/) | `mobility-running` | senderos, parques (ha y %), pistas, máquinas de ejercicio | OSM |
-| | [cycling](cycling/) | `mobility-cycling` | ciclovías segregadas y pintadas, km/km², cupos de estacionamiento, puntos de reparación | OSM |
-| | [gps-traces](gps-traces/) | `osm-traces` | mapa de calor de trazas GPS públicas (corredores y ciclistas mezclados) | OSM GPS traces |
-| Movilidad compartida | [bike-share](bike-share/) | `mobility-bike-share` | bicis y e-bikes disponibles ahora, estaciones, operadores | GBFS |
-| | [scooter-share](scooter-share/) | `mobility-scooter-share` | scooters y motos eléctricas disponibles ahora | GBFS |
-| | [car-share](car-share/) | `mobility-car-share` | puntos de car sharing y arriendo; autos ahora si hay GBFS | GBFS + OSM |
-| | [taxi](taxi/) | `mobility-taxi` | paraderos de taxis | OSM |
-| Transporte público | [public-transport](public-transport/) | `mobility-transit` | todos los modos: paradas, recorridos, salidas, hora punta, % accesible | GTFS + OSM |
-| | [bus](bus/) | `mobility-bus` | buses y trolebuses; paradas con bus cada 20 min | GTFS + OSM |
-| | [rail-metro](rail-metro/) | `mobility-rail` | metro, tren, tranvía: estaciones, líneas, frecuencia | GTFS + OSM |
-| | [ferry](ferry/) | `mobility-ferry` | muelles, rutas y salidas de ferris | GTFS + OSM |
-| | [intercity](intercity/) | `mobility-intercity` | terminales y rutas de buses interurbanos, trenes regionales | OSM + GTFS |
-| | [airports](airports/) | `mobility-airports` | aeropuertos a 100 km, el más cercano con vuelos regulares | OurAirports |
-| | [transit-access](transit-access/) | `mobility-transit-access` | % del área con acceso al transporte (ODS 11.2.1) y a buen servicio (ISO 37120) | GTFS |
-| | [intermodality](intermodality/) | `mobility-intermodality` | qué hay a 150 m de las estaciones: bicis, bicis compartidas, taxis, car sharing | OSM |
-| Autos y carga | [roads-traffic](roads-traffic/) | `mobility-roads` | densidad vial, avenidas, semáforos | OSM |
-| | [parking](parking/) | `mobility-parking` | estacionamientos, cupos, superficie, estacionamiento en la calle | OSM |
-| | [ev-charging](ev-charging/) | `mobility-ev` | electrolineras, puntos de carga, relación con bencineras | OSM |
-| | [freight-logistics](freight-logistics/) | `mobility-freight` | lockers de paquetes, correos, bodegas, restricciones a camiones | OSM |
-| Resultados | [road-safety](road-safety/) | `mobility-road-safety` | % de calles a 30 km/h, reductores, radares | OSM |
-| | [universal-access](universal-access/) | `mobility-access` | acceso en silla de ruedas, soleras rebajadas, podotáctil, paraderos accesibles | OSM |
-| | [street-space](street-space/) | `mobility-street-space` | áreas peatonales, calles de convivencia, zonas de bajas emisiones | OSM |
-| | [school-mobility](school-mobility/) | `mobility-schools` | cruces y calles lentas junto a colegios | OSM |
-| | [air-emissions](air-emissions/) | `mobility-air` | NO₂, PM2,5 y CO de los últimos 7 días (modelo CAMS) | Open-Meteo |
+| Active modes | [walking](walking/) | `mobility-walking` | sidewalks, pedestrian streets, crossings per km², benches | OSM |
+| | [running](running/) | `mobility-running` | trails, parks (ha and %), running tracks, outdoor gyms | OSM |
+| | [cycling](cycling/) | `mobility-cycling` | segregated and painted bike lanes, km/km², bike parking spaces, repair stations | OSM |
+| | [gps-traces](gps-traces/) | `osm-traces` | heatmap of public GPS traces (runners and cyclists mixed) | OSM GPS traces |
+| Shared mobility | [bike-share](bike-share/) | `mobility-bike-share` | bikes and e-bikes available now, stations, operators | GBFS |
+| | [scooter-share](scooter-share/) | `mobility-scooter-share` | e-scooters and mopeds available now | GBFS |
+| | [car-share](car-share/) | `mobility-car-share` | car-sharing and rental points; cars now where GBFS exists | GBFS + OSM |
+| | [taxi](taxi/) | `mobility-taxi` | taxi stands | OSM |
+| Public transport | [public-transport](public-transport/) | `mobility-transit` | all modes: stops, routes, departures, peak hour, % step-free | GTFS + OSM |
+| | [bus](bus/) | `mobility-bus` | buses and trolleybuses; stops with a bus every 20 min | GTFS + OSM |
+| | [rail-metro](rail-metro/) | `mobility-rail` | metro, rail, tram: stations, lines, frequency | GTFS + OSM |
+| | [ferry](ferry/) | `mobility-ferry` | ferry terminals, routes and departures | GTFS + OSM |
+| | [intercity](intercity/) | `mobility-intercity` | coach terminals and routes, regional rail | OSM + GTFS |
+| | [airports](airports/) | `mobility-airports` | airports within 100 km, the nearest with scheduled flights | OurAirports |
+| | [transit-access](transit-access/) | `mobility-transit-access` | % of the area with access to transit (SDG 11.2.1) and to good service (ISO 37120) | GTFS |
+| | [intermodality](intermodality/) | `mobility-intermodality` | what is within 150 m of stations: bike parking, shared bikes, taxis, car sharing | OSM |
+| Cars and goods | [roads-traffic](roads-traffic/) | `mobility-roads` | road density, main roads, traffic signals | OSM |
+| | [parking](parking/) | `mobility-parking` | car parks, spaces, surface area, kerbside parking | OSM |
+| | [ev-charging](ev-charging/) | `mobility-ev` | EV charging sites, charging points, ratio to fuel stations | OSM |
+| | [freight-logistics](freight-logistics/) | `mobility-freight` | parcel lockers, post offices, warehouses, truck restrictions | OSM |
+| Outcomes | [road-safety](road-safety/) | `mobility-road-safety` | % of streets at 30 km/h, traffic calming, speed cameras | OSM |
+| | [universal-access](universal-access/) | `mobility-access` | wheelchair access, lowered kerbs, tactile paving, accessible bus stops | OSM |
+| | [street-space](street-space/) | `mobility-street-space` | pedestrian areas, shared streets, low-emission zones | OSM |
+| | [school-mobility](school-mobility/) | `mobility-schools` | crossings and slow streets around schools | OSM |
+| | [air-emissions](air-emissions/) | `mobility-air` | NO₂, PM2.5 and CO over the last 7 days (CAMS model) | Open-Meteo |
 
-Ninguno pide claves. Los packs GBFS y GTFS encuentran solos los feeds de la ciudad del nodo (catálogos de MobilityData) y los comparten entre ellos, así que instalar varios no repite descargas.
+None needs a key. The GBFS and GTFS packs find the feeds for the node's city on their own (MobilityData catalogues) and share them, so installing several does not repeat downloads.
 
-## Subcategorías sin pack (no hay datos abiertos globales)
+## Subcategories without a pack (no global open data)
 
-| Subcategoría | Qué faltaría | Dónde existe |
+| Subcategory | What is missing | Where it exists |
 |---|---|---|
-| Viajes en taxi y apps (Uber, Cabify, DiDi) | viajes, tiempos, tarifas | solo algunas ciudades (Nueva York TLC, Chicago) |
-| Congestión y velocidad del tráfico | velocidad en tiempo real | solo propietario (TomTom, HERE, Google, Waze) |
-| Demanda y reparto modal | viajes por modo | encuestas origen-destino de cada ciudad (Santiago: SECTRA 2012, CEDEUS 2024) |
-| Equidad y asequibilidad | tarifa vs ingreso | tarifas en GTFS solo en algunos feeds; ingresos en censos nacionales |
-| Motorización y parque vehicular | autos por habitante | registros nacionales (Chile: INE permisos de circulación) |
-| Siniestros georreferenciados | choques por punto | datos por país o ciudad (Chile: CONASET) |
-| Ruido del tráfico | mapas de ruido | solo la UE (Directiva de Ruido Ambiental) |
-| Flujos de carga | toneladas, viajes de camiones | encuestas nacionales |
+| Taxi and ride-hailing trips (Uber, Cabify, DiDi) | trips, times, fares | only a few cities (New York TLC, Chicago) |
+| Congestion and traffic speed | real-time speed | proprietary only (TomTom, HERE, Google, Waze) |
+| Travel demand and modal split | trips by mode | each city's origin–destination survey (Santiago: SECTRA 2012, CEDEUS 2024) |
+| Equity and affordability | fare vs income | fares in GTFS only in some feeds; incomes in national censuses |
+| Motorisation and vehicle fleet | cars per inhabitant | national registries (Chile: INE vehicle permits) |
+| Geolocated crashes | crashes by location | per country or city (Chile: CONASET) |
+| Traffic noise | noise maps | EU only (Environmental Noise Directive) |
+| Freight flows | tonnes, truck trips | national surveys |
 
-El detalle de cada fuente, con licencias y las que quedaron fuera (Strava, entre otras), está en [docs/fuentes-movilidad.md](../docs/fuentes-movilidad.md).
+Each source in detail, with licences and those left out (Strava, among others), is in [docs/mobility-sources.md](../docs/mobility-sources.md).
 
-## Notas
+## Notes
 
-- Ciclismo y running se separan por **infraestructura** (cómo está etiquetada cada vía en OpenStreetMap). La actividad separada por deporte solo existe en Strava, y su política de 2026 prohíbe usarla así.
-- Los packs de OpenStreetMap miden **lo que está mapeado**: en barrios poco mapeados los números salen bajos. Los porcentajes de seguridad y accesibilidad se calculan sobre lo mapeado; el pack de seguridad vial muestra además qué parte de las calles tiene la velocidad máxima mapeada.
-- Cada pack crea su propio mapa en **Place → Map → Your maps**, con el mismo nombre del pack.
+- Cycling and running are separated by **infrastructure** (how each way is tagged in OpenStreetMap). Activity split by sport only exists in Strava, and its 2026 API policy forbids using it this way.
+- The OpenStreetMap packs measure **what is mapped**: in poorly mapped neighbourhoods the numbers come out low. Safety and accessibility percentages are computed over what is mapped; the road-safety pack also shows what share of streets has a mapped speed limit.
+- Each pack creates its own map in **Place → Map → Your maps**, named like the pack.

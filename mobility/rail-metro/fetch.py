@@ -1,4 +1,4 @@
-"""Movilidad · Metro, tren y tranvía: downloads open data and writes summary.json + layer.geojson.
+"""Mobility · Metro, rail and tram: downloads open data and writes summary.json + layer.geojson.
 Run: planetai run mobility-rail fetch"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))

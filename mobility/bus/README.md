@@ -1,22 +1,22 @@
-# Movilidad · Buses
+# Mobility · Buses
 
-`mobility-bus` · motor `transit` · fuente: GTFS of the transit agency (Mobility Database); © OpenStreetMap contributors
+`mobility-bus` · engine `transit` · source: GTFS of the transit agency (Mobility Database); © OpenStreetMap contributors
 
-Paradas, recorridos y salidas en día hábil de buses y trolebuses a 800 m, según GTFS y OpenStreetMap.
+Bus and trolleybus stops, routes and weekday departures within 800 m, from GTFS and OpenStreetMap.
 
-**Indicadores**
+**Readouts**
 
-- paraderos con servicio (paradas) — `stops_near`
-- recorridos de bus (recorridos) — `routes_near`
-- salidas en día hábil (por día) — `weekday_departures_near`
-- paradas con bus cada 20 min o menos (paradas) — `frequent_stops_near`
+- bus stops with service (stops) — `stops_near`
+- bus routes (routes) — `routes_near`
+- weekday departures (per day) — `weekday_departures_near`
+- stops served every 20 min or better (stops) — `frequent_stops_near`
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/bus
 ```
 
-**Ajustes** (en `~/planetai/.env`): `BUS_RADIUS_M`
+**Settings** (in `~/planetai/.env`): `BUS_RADIUS_M`
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`

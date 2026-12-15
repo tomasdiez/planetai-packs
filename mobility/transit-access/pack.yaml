@@ -1,6 +1,6 @@
 id: mobility-transit-access
-name: "Movilidad · Acceso al transporte público (ODS 11.2.1)"
-description: "Porcentaje del área a 1,5 km de este nodo que está a 500 m de una parada de bus o a 1 km de tren o ferry (ODS 11.2.1, en línea recta), y a 500 m de una parada con servicio cada 20 minutos en punta (ISO 37120 19.6)."
+name: "Mobility · Access to public transport (SDG 11.2.1)"
+description: "Share of the area within 1.5 km of this node that lies 500 m from a bus stop or 1 km from rail or ferry (SDG 11.2.1, straight-line distance), and within 500 m of a stop served every 20 minutes at peak (ISO 37120 19.6)."
 version: 0.2.0
 author: planetai-packs (Tomas, Fab City)
 attribution: "GTFS of the transit agency (Mobility Database); © OpenStreetMap contributors"
@@ -9,7 +9,7 @@ domain: place
 requires: { node: ">=0.76.0" }
 needs: ["files.mobilitydatabase.org", "www.dtpm.cl (Santiago)", "the city's GTFS host", "overpass.private.coffee"]
 env:
-  - "# Movilidad · Acceso al transporte público (ODS 11.2.1): radio en metros alrededor del nodo"
+  - "# Mobility · Access to public transport (SDG 11.2.1): radius in metres around the node"
   - "ACCESS_RADIUS_M=1500"
 
 sections:

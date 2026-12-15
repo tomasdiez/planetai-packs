@@ -1,4 +1,4 @@
-"""Movilidad · Transporte fluvial y marítimo: downloads open data and writes summary.json + layer.geojson.
+"""Mobility · Ferries and water transport: downloads open data and writes summary.json + layer.geojson.
 Run: planetai run mobility-ferry fetch"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))

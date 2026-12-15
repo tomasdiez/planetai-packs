@@ -1,22 +1,22 @@
-# Movilidad · Red vial y tránsito
+# Mobility · Roads and traffic
 
-`mobility-roads` · motor `osm` · fuente: © OpenStreetMap contributors (ODbL)
+`mobility-roads` · engine `osm` · source: © OpenStreetMap contributors (ODbL)
 
-La red vial y los semáforos mapeados en OpenStreetMap a 2 km. No existen datos abiertos globales de congestión en tiempo real.
+The road network and traffic signals mapped in OpenStreetMap within 2 km. There is no open global data on live congestion.
 
-**Indicadores**
+**Readouts**
 
-- densidad vial (km/km²) — `road_km_per_km2`
-- avenidas y autopistas (km) — `major_road_km`
-- porcentaje de vías principales (%) — `major_road_share_pct`
-- semáforos (semáforos) — `traffic_signals`
+- road density (km/km²) — `road_km_per_km2`
+- main roads and highways (km) — `major_road_km`
+- share of main roads (%) — `major_road_share_pct`
+- traffic signals (signals) — `traffic_signals`
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/roads-traffic
 ```
 
-**Ajustes** (en `~/planetai/.env`): `ROADS_RADIUS_M`
+**Settings** (in `~/planetai/.env`): `ROADS_RADIUS_M`
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`

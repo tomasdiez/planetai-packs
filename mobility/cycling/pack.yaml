@@ -1,6 +1,6 @@
 id: mobility-cycling
-name: "Movilidad · Ciclismo"
-description: "Infraestructura ciclista mapeada en OpenStreetMap a 3 km de este nodo."
+name: "Mobility · Cycling"
+description: "Bike infrastructure mapped in OpenStreetMap within 3 km of this node."
 version: 0.2.0
 author: planetai-packs (Tomas, Fab City)
 attribution: "© OpenStreetMap contributors (ODbL)"
@@ -9,7 +9,7 @@ domain: place
 requires: { node: ">=0.76.0" }
 needs: ["overpass.private.coffee", "overpass-api.de", "ovp.dresel.systems"]
 env:
-  - "# Movilidad · Ciclismo: radio en metros alrededor del nodo"
+  - "# Mobility · Cycling: radius in metres around the node"
   - "CYCLING_RADIUS_M=3000"
 
 sections:
@@ -23,5 +23,5 @@ sections:
       - { metric: cycleway_km, sensor_id: cycling-osm, unit: "km", dp: 1, label: { en: "bike lanes and tracks", id: "bike lanes and tracks", es: "ciclovías" } }
       - { metric: cycle_track_km, sensor_id: cycling-osm, unit: "km", dp: 1, label: { en: "segregated tracks", id: "segregated tracks", es: "ciclovías segregadas" } }
       - { metric: cycleway_km_per_km2, sensor_id: cycling-osm, unit: "km/km²", dp: 2, label: { en: "bike lanes per km²", id: "bike lanes per km²", es: "ciclovías por km²" } }
-      - { metric: bike_parking_capacity, sensor_id: cycling-osm, unit: "cupos", dp: 0, label: { en: "bike parking spaces", id: "bike parking spaces", es: "cupos de estacionamiento" } }
-      - { metric: repair_stations, sensor_id: cycling-osm, unit: "puntos", dp: 0, label: { en: "repair stations", id: "repair stations", es: "puntos de reparación" } }
+      - { metric: bike_parking_capacity, sensor_id: cycling-osm, unit: "spaces", dp: 0, label: { en: "bike parking spaces", id: "bike parking spaces", es: "cupos de estacionamiento" } }
+      - { metric: repair_stations, sensor_id: cycling-osm, unit: "points", dp: 0, label: { en: "repair stations", id: "repair stations", es: "puntos de reparación" } }

@@ -1,4 +1,4 @@
-"""Dibuja las zonas con mas transito en Place -> Map -> Your maps (corre en el PC, fuera del contenedor)."""
+"""Draws the busiest GPS-trace cells in Place -> Map -> Your maps (runs on the host, outside the container)."""
 import json, math, os, sys, urllib.parse, urllib.request
 
 BASE = os.environ.get("PLANETAI_URL", "http://localhost:8080").rstrip("/")
@@ -29,7 +29,7 @@ def call(method, path, body=None):
 try:
     cells = call("GET", "/osm-traces/cells")
 except Exception as e:
-    sys.exit(f"No pude hablar con el nodo en {BASE} ({e}). ¿Está encendido? Prueba: planetai status")
+    sys.exit(f"Could not reach the node at {BASE} ({e}). Is it running? Try: planetai status")
 B = {}
 for la, lo, k in cells:
     key = (round(la / S), round(lo / S))
@@ -52,8 +52,8 @@ for la, lo, k in top:
     ring = [[lo - d, la - d], [lo + d, la - d], [lo + d, la + d], [lo - d, la + d], [lo - d, la - d]]
     try:
         call("POST", f"/place/maps/{m['id']}/marks", {"type": "Feature", "geometry": {"type": "Polygon", "coordinates": [ring]},
-             "properties": {"kind": "area", "note": f"{k} puntos GPS (OpenStreetMap, ODbL)", "colour": col}, "actor": ACTOR})
+             "properties": {"kind": "area", "note": f"{k} GPS points (OpenStreetMap, ODbL)", "colour": col}, "actor": ACTOR})
         n += 1
     except Exception as e:
         print("  error:", e)
-print(f"mapa: {n} de {len(top)} zonas en Place -> Map -> Your maps -> {NAME}")
+print(f"map: {n} of {len(top)} cells in Place -> Map -> Your maps -> {NAME}")

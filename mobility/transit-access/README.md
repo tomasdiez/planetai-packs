@@ -1,21 +1,21 @@
-# Movilidad · Acceso al transporte público (ODS 11.2.1)
+# Mobility · Access to public transport (SDG 11.2.1)
 
-`mobility-transit-access` · motor `transit` · fuente: GTFS of the transit agency (Mobility Database); © OpenStreetMap contributors
+`mobility-transit-access` · engine `transit` · source: GTFS of the transit agency (Mobility Database); © OpenStreetMap contributors
 
-Porcentaje del área a 1,5 km de este nodo que está a 500 m de una parada de bus o a 1 km de tren o ferry (ODS 11.2.1, en línea recta), y a 500 m de una parada con servicio cada 20 minutos en punta (ISO 37120 19.6).
+Share of the area within 1.5 km of this node that lies 500 m from a bus stop or 1 km from rail or ferry (SDG 11.2.1, straight-line distance), and within 500 m of a stop served every 20 minutes at peak (ISO 37120 19.6).
 
-**Indicadores**
+**Readouts**
 
-- área con acceso al transporte (ODS 11.2.1) (%) — `area_near_transit_pct`
-- área cerca de una parada cada 20 min (ISO 37120) (%) — `area_near_frequent_transit_pct`
-- área a 1 km de tren, metro o ferry (%) — `area_near_rapid_transit_pct`
+- area with transit access (SDG 11.2.1) (%) — `area_near_transit_pct`
+- area near a stop every 20 min (ISO 37120) (%) — `area_near_frequent_transit_pct`
+- area within 1 km of rail or ferry (%) — `area_near_rapid_transit_pct`
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/transit-access
 ```
 
-**Ajustes** (en `~/planetai/.env`): `ACCESS_RADIUS_M`
+**Settings** (in `~/planetai/.env`): `ACCESS_RADIUS_M`
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`

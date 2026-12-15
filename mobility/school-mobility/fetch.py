@@ -1,4 +1,4 @@
-"""Movilidad · Trayectos escolares: downloads open data and writes summary.json + layer.geojson.
+"""Mobility · School journeys: downloads open data and writes summary.json + layer.geojson.
 Run: planetai run mobility-schools fetch"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))

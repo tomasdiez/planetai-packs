@@ -1,22 +1,22 @@
-# Movilidad · Electromovilidad
+# Mobility · EV charging
 
-`mobility-ev` · motor `osm` · fuente: © OpenStreetMap contributors (ODbL)
+`mobility-ev` · engine `osm` · source: © OpenStreetMap contributors (ODbL)
 
-Electrolineras y bencineras mapeadas en OpenStreetMap a 3 km.
+Public charging points and fuel stations mapped in OpenStreetMap within 3 km.
 
-**Indicadores**
+**Readouts**
 
-- electrolineras (sitios) — `charging_sites`
-- puntos de carga (mapeados) (puntos) — `charging_points`
-- bencineras (bencineras) — `fuel_stations`
-- electrolineras por bencinera (por bencinera) — `charging_per_fuel_station`
+- EV charging sites (sites) — `charging_sites`
+- charging points (mapped) (points) — `charging_points`
+- fuel stations (fuel stations) — `fuel_stations`
+- charging sites per fuel station (per fuel station) — `charging_per_fuel_station`
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/ev-charging
 ```
 
-**Ajustes** (en `~/planetai/.env`): `EV_RADIUS_M`
+**Settings** (in `~/planetai/.env`): `EV_RADIUS_M`
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`

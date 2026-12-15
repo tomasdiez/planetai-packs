@@ -1,21 +1,21 @@
-# Movilidad · Aeropuertos
+# Mobility · Airports
 
-`mobility-airports` · motor `airports` · fuente: OurAirports (public domain)
+`mobility-airports` · engine `airports` · source: OurAirports (public domain)
 
-Aeropuertos, aeródromos y helipuertos a 100 km, según OurAirports (dominio público).
+Airports, airfields and heliports within 100 km, from OurAirports (public domain).
 
-**Indicadores**
+**Readouts**
 
-- aeropuerto con vuelos regulares más cercano (km) — `nearest_scheduled_airport_km`
-- aeropuertos con vuelos regulares (aeropuertos) — `airports_with_scheduled_flights`
-- helipuertos (helipuertos) — `heliports`
+- nearest airport with scheduled flights (km) — `nearest_scheduled_airport_km`
+- airports with scheduled flights (airports) — `airports_with_scheduled_flights`
+- heliports (heliports) — `heliports`
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/airports
 ```
 
-**Ajustes** (en `~/planetai/.env`): `AIRPORTS_RADIUS_M`
+**Settings** (in `~/planetai/.env`): `AIRPORTS_RADIUS_M`
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`

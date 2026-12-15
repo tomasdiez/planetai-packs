@@ -1,4 +1,4 @@
-"""Movilidad · Aeropuertos: downloads open data and writes summary.json + layer.geojson.
+"""Mobility · Airports: downloads open data and writes summary.json + layer.geojson.
 Run: planetai run mobility-airports fetch"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))

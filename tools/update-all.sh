@@ -1,5 +1,5 @@
 #!/bin/bash
-# Actualiza todos los planetai-packs instalados: baja datos nuevos y redibuja Your maps.
+# Refreshes every installed planetai-pack: fetches new data and redraws Your maps.
 H=~/planetai; P=~/.local/bin/planetai; T=$H/planetai-packs-tools
 for d in "$H"/packs/*/; do
   id=$(basename "$d")

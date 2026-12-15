@@ -1,6 +1,6 @@
 id: mobility-rail
-name: "Movilidad · Metro, tren y tranvía"
-description: "Transporte ferroviario a 1,5 km: estaciones, líneas y salidas en día hábil según GTFS, y estaciones y accesos según OpenStreetMap."
+name: "Mobility · Metro, rail and tram"
+description: "High-capacity rail within 1.5 km: stations, lines and weekday departures from GTFS, and stations and entrances from OpenStreetMap."
 version: 0.2.0
 author: planetai-packs (Tomas, Fab City)
 attribution: "GTFS of the transit agency (Mobility Database); © OpenStreetMap contributors"
@@ -9,7 +9,7 @@ domain: place
 requires: { node: ">=0.76.0" }
 needs: ["files.mobilitydatabase.org", "www.dtpm.cl (Santiago)", "the city's GTFS host", "overpass.private.coffee"]
 env:
-  - "# Movilidad · Metro, tren y tranvía: radio en metros alrededor del nodo"
+  - "# Mobility · Metro, rail and tram: radius in metres around the node"
   - "RAIL_RADIUS_M=1500"
 
 sections:
@@ -20,7 +20,7 @@ sections:
     wall: true
     note: { en: "High-capacity rail within 1.5 km: stations, lines and weekday departures from GTFS, and stations and entrances from OpenStreetMap.", id: "High-capacity rail within 1.5 km: stations, lines and weekday departures from GTFS, and stations and entrances from OpenStreetMap.", es: "Transporte ferroviario a 1,5 km: estaciones, líneas y salidas en día hábil según GTFS, y estaciones y accesos según OpenStreetMap." }
     readouts:
-      - { metric: stops_near, sensor_id: rail-gtfs, unit: "estaciones", dp: 0, label: { en: "stations within 1.5 km", id: "stations within 1.5 km", es: "estaciones a 1,5 km" } }
+      - { metric: stops_near, sensor_id: rail-gtfs, unit: "stations", dp: 0, label: { en: "stations within 1.5 km", id: "stations within 1.5 km", es: "estaciones a 1,5 km" } }
       - { metric: nearest_stop_m, sensor_id: rail-gtfs, unit: "m", dp: 0, label: { en: "nearest station", id: "nearest station", es: "estación más cercana" } }
-      - { metric: routes_near, sensor_id: rail-gtfs, unit: "líneas", dp: 0, label: { en: "lines", id: "lines", es: "líneas" } }
-      - { metric: peak_hour_departures, sensor_id: rail-gtfs, unit: "por hora", dp: 0, label: { en: "departures in the busiest hour", id: "departures in the busiest hour", es: "salidas en la hora punta" } }
+      - { metric: routes_near, sensor_id: rail-gtfs, unit: "lines", dp: 0, label: { en: "lines", id: "lines", es: "líneas" } }
+      - { metric: peak_hour_departures, sensor_id: rail-gtfs, unit: "per hour", dp: 0, label: { en: "departures in the busiest hour", id: "departures in the busiest hour", es: "salidas en la hora punta" } }

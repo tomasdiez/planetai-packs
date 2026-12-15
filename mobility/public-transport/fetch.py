@@ -1,4 +1,4 @@
-"""Movilidad · Transporte público (todos los modos): downloads open data and writes summary.json + layer.geojson.
+"""Mobility · Public transport (all modes): downloads open data and writes summary.json + layer.geojson.
 Run: planetai run mobility-transit fetch"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))

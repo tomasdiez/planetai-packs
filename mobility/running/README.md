@@ -1,23 +1,23 @@
-# Movilidad · Running y senderos
+# Mobility · Running and trails
 
-`mobility-running` · motor `osm` · fuente: © OpenStreetMap contributors (ODbL)
+`mobility-running` · engine `osm` · source: © OpenStreetMap contributors (ODbL)
 
-Senderos, parques, pistas de atletismo y máquinas de ejercicio mapeados en OpenStreetMap a 3 km de este nodo.
+Trails, parks, running tracks and outdoor gyms mapped in OpenStreetMap within 3 km of this node.
 
-**Indicadores**
+**Readouts**
 
-- senderos (km) — `trail_km`
-- parques (ha) — `park_ha`
-- área en parques (%) — `park_share_pct`
-- pistas de atletismo (pistas) — `running_tracks`
-- máquinas de ejercicio (máquinas) — `fitness_stations`
+- trails (km) — `trail_km`
+- parks (ha) — `park_ha`
+- share of the area in parks (%) — `park_share_pct`
+- running tracks (tracks) — `running_tracks`
+- outdoor fitness stations (stations) — `fitness_stations`
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/running
 ```
 
-**Ajustes** (en `~/planetai/.env`): `RUNNING_RADIUS_M`
+**Settings** (in `~/planetai/.env`): `RUNNING_RADIUS_M`
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`

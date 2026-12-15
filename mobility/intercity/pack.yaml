@@ -1,6 +1,6 @@
 id: mobility-intercity
-name: "Movilidad · Buses interurbanos y trenes regionales"
-description: "Terminales y rutas de buses interurbanos y trenes regionales a 10 km, según OpenStreetMap y el GTFS cuando los incluye."
+name: "Mobility · Intercity coaches and regional rail"
+description: "Coach terminals, coach routes and regional rail within 10 km, from OpenStreetMap and the GTFS where it includes them."
 version: 0.2.0
 author: planetai-packs (Tomas, Fab City)
 attribution: "GTFS of the transit agency (Mobility Database); © OpenStreetMap contributors"
@@ -9,7 +9,7 @@ domain: place
 requires: { node: ">=0.76.0" }
 needs: ["files.mobilitydatabase.org", "www.dtpm.cl (Santiago)", "the city's GTFS host", "overpass.private.coffee"]
 env:
-  - "# Movilidad · Buses interurbanos y trenes regionales: radio en metros alrededor del nodo"
+  - "# Mobility · Intercity coaches and regional rail: radius in metres around the node"
   - "INTERCITY_RADIUS_M=10000"
 
 sections:
@@ -20,6 +20,6 @@ sections:
     wall: true
     note: { en: "Coach terminals, coach routes and regional rail within 10 km, from OpenStreetMap and the GTFS where it includes them.", id: "Coach terminals, coach routes and regional rail within 10 km, from OpenStreetMap and the GTFS where it includes them.", es: "Terminales y rutas de buses interurbanos y trenes regionales a 10 km, según OpenStreetMap y el GTFS cuando los incluye." }
     readouts:
-      - { metric: osm_bus_terminals, sensor_id: intercity-gtfs, unit: "terminales", dp: 0, label: { en: "bus terminals", id: "bus terminals", es: "terminales de buses" } }
-      - { metric: osm_coach_routes, sensor_id: intercity-gtfs, unit: "rutas", dp: 0, label: { en: "coach routes", id: "coach routes", es: "rutas de buses interurbanos" } }
-      - { metric: osm_train_routes, sensor_id: intercity-gtfs, unit: "rutas", dp: 0, label: { en: "regional and long-distance train routes", id: "regional and long-distance train routes", es: "rutas de trenes regionales y de larga distancia" } }
+      - { metric: osm_bus_terminals, sensor_id: intercity-gtfs, unit: "terminals", dp: 0, label: { en: "bus terminals", id: "bus terminals", es: "terminales de buses" } }
+      - { metric: osm_coach_routes, sensor_id: intercity-gtfs, unit: "routes", dp: 0, label: { en: "coach routes", id: "coach routes", es: "rutas de buses interurbanos" } }
+      - { metric: osm_train_routes, sensor_id: intercity-gtfs, unit: "routes", dp: 0, label: { en: "regional and long-distance train routes", id: "regional and long-distance train routes", es: "rutas de trenes regionales y de larga distancia" } }

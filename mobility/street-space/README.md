@@ -1,22 +1,22 @@
-# Movilidad · Espacio público y zonas sin autos
+# Mobility · Car-free space and access regulation
 
-`mobility-street-space` · motor `osm` · fuente: © OpenStreetMap contributors (ODbL)
+`mobility-street-space` · engine `osm` · source: © OpenStreetMap contributors (ODbL)
 
-Áreas peatonales, calles de convivencia, plazas y zonas de bajas emisiones mapeadas en OpenStreetMap a 2 km.
+Pedestrian areas, shared streets, squares and low-emission zones mapped in OpenStreetMap within 2 km.
 
-**Indicadores**
+**Readouts**
 
-- áreas peatonales y plazas (ha) — `pedestrian_area_ha`
-- calles peatonales (km) — `pedestrian_street_km`
-- calles de convivencia (km) — `living_street_km`
-- zonas de bajas emisiones (zonas) — `low_emission_zones`
+- pedestrian areas and squares (ha) — `pedestrian_area_ha`
+- pedestrian streets (km) — `pedestrian_street_km`
+- shared streets (km) — `living_street_km`
+- low-emission zones (zones) — `low_emission_zones`
 
-**Instalar solo este pack**
+**Install only this pack**
 
 ```bash
 curl -fsSL https://raw.githubusercontent.com/tomasvivanco/planetai-packs/main/install.sh | bash -s -- mobility/street-space
 ```
 
-**Ajustes** (en `~/planetai/.env`): `STREETSPACE_RADIUS_M`
+**Settings** (in `~/planetai/.env`): `STREETSPACE_RADIUS_M`
 
-Los datos se renuevan cada lunes a las 4 AM. Para actualizar ahora: `~/planetai/planetai-packs-tools/update-all.sh`
+Data refreshes every Monday at 4 AM. To refresh now: `~/planetai/planetai-packs-tools/update-all.sh`

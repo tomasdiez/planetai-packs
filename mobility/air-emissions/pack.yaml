@@ -1,6 +1,6 @@
 id: mobility-air
-name: "Movilidad · Aire y tráfico"
-description: "Dióxido de nitrógeno, material particulado y monóxido de carbono en este nodo durante los últimos 7 días, del modelo CAMS vía Open-Meteo. Es un modelo, no una medición aquí."
+name: "Mobility · Air and traffic"
+description: "Nitrogen dioxide, particles and carbon monoxide at this node over the last 7 days, from the CAMS model via Open-Meteo. A model, not a measurement here."
 version: 0.2.0
 author: planetai-packs (Tomas, Fab City)
 attribution: "Open-Meteo Air Quality, CAMS (CC BY 4.0)"
@@ -20,4 +20,4 @@ sections:
     readouts:
       - { metric: no2_7d_mean_ugm3, sensor_id: air-cams, unit: "µg/m³", dp: 1, label: { en: "NO₂, 7-day mean", id: "NO₂, 7-day mean", es: "NO₂, promedio 7 días" } }
       - { metric: pm25_7d_mean_ugm3, sensor_id: air-cams, unit: "µg/m³", dp: 1, label: { en: "PM2.5, 7-day mean", id: "PM2.5, 7-day mean", es: "PM2,5, promedio 7 días" } }
-      - { metric: no2_over_who_daily_hours, sensor_id: air-cams, unit: "horas", dp: 0, label: { en: "hours above the WHO NO₂ daily guideline (25)", id: "hours above the WHO NO₂ daily guideline (25)", es: "horas sobre la guía diaria OMS de NO₂ (25)" } }
+      - { metric: no2_over_who_daily_hours, sensor_id: air-cams, unit: "hours", dp: 0, label: { en: "hours above the WHO NO₂ daily guideline (25)", id: "hours above the WHO NO₂ daily guideline (25)", es: "horas sobre la guía diaria OMS de NO₂ (25)" } }

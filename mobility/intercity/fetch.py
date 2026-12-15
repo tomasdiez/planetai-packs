@@ -1,4 +1,4 @@
-"""Movilidad · Buses interurbanos y trenes regionales: downloads open data and writes summary.json + layer.geojson.
+"""Mobility · Intercity coaches and regional rail: downloads open data and writes summary.json + layer.geojson.
 Run: planetai run mobility-intercity fetch"""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))

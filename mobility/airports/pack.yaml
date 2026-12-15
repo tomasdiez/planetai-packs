@@ -1,6 +1,6 @@
 id: mobility-airports
-name: "Movilidad · Aeropuertos"
-description: "Aeropuertos, aeródromos y helipuertos a 100 km, según OurAirports (dominio público)."
+name: "Mobility · Airports"
+description: "Airports, airfields and heliports within 100 km, from OurAirports (public domain)."
 version: 0.2.0
 author: planetai-packs (Tomas, Fab City)
 attribution: "OurAirports (public domain)"
@@ -9,7 +9,7 @@ domain: place
 requires: { node: ">=0.76.0" }
 needs: ["davidmegginson.github.io (OurAirports)"]
 env:
-  - "# Movilidad · Aeropuertos: radio en metros alrededor del nodo"
+  - "# Mobility · Airports: radius in metres around the node"
   - "AIRPORTS_RADIUS_M=100000"
 
 sections:
@@ -21,5 +21,5 @@ sections:
     note: { en: "Airports, airfields and heliports within 100 km, from OurAirports (public domain).", id: "Airports, airfields and heliports within 100 km, from OurAirports (public domain).", es: "Aeropuertos, aeródromos y helipuertos a 100 km, según OurAirports (dominio público)." }
     readouts:
       - { metric: nearest_scheduled_airport_km, sensor_id: airports-ourairports, unit: "km", dp: 1, label: { en: "nearest airport with scheduled flights", id: "nearest airport with scheduled flights", es: "aeropuerto con vuelos regulares más cercano" } }
-      - { metric: airports_with_scheduled_flights, sensor_id: airports-ourairports, unit: "aeropuertos", dp: 0, label: { en: "airports with scheduled flights", id: "airports with scheduled flights", es: "aeropuertos con vuelos regulares" } }
-      - { metric: heliports, sensor_id: airports-ourairports, unit: "helipuertos", dp: 0, label: { en: "heliports", id: "heliports", es: "helipuertos" } }
+      - { metric: airports_with_scheduled_flights, sensor_id: airports-ourairports, unit: "airports", dp: 0, label: { en: "airports with scheduled flights", id: "airports with scheduled flights", es: "aeropuertos con vuelos regulares" } }
+      - { metric: heliports, sensor_id: airports-ourairports, unit: "heliports", dp: 0, label: { en: "heliports", id: "heliports", es: "helipuertos" } }

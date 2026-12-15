@@ -1,4 +1,4 @@
-"""Baja trazas GPS publicas de OpenStreetMap y dibuja un mapa de calor (out/osm-traces/<nodo>/)."""
+"""Downloads public GPS traces from OpenStreetMap and draws a heatmap (out/osm-traces/<node>/)."""
 import json, os, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import common as C
@@ -7,16 +7,16 @@ name, lat, lon = C.node()
 km = float(os.environ.get("OSMTR_RADIUS_KM", "3") or 3)
 pages = int(os.environ.get("OSMTR_PAGES", "40") or 40)
 b = C.bbox(lat, lon, km)
-print(f"osm-traces: {name} · {lat:.5f}, {lon:.5f} · cuadrado de {2*km:g} km")
+print(f"osm-traces: {name} · {lat:.5f}, {lon:.5f} · {2*km:g} km square")
 
 points, traces = [], 0
 for p in range(pages):
     try:
         pts, tr = C.parse_points(C.fetch_page(b, p))
     except Exception as e:
-        print(f"  pagina {p}: error {e}"); break
+        print(f"  page {p}: error {e}"); break
     points += pts; traces += tr
-    print(f"  pagina {p}: {len(pts)} puntos (total {len(points)})")
+    print(f"  page {p}: {len(pts)} points (total {len(points)})")
     if len(pts) < 5000:
         break
     time.sleep(1)
@@ -36,7 +36,7 @@ html = f"""<!doctype html><html><head><meta charset="utf-8"><title>routes_cyclis
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <style>html,body,#m{{height:100%;margin:0}}#i{{position:absolute;z-index:999;top:10px;left:50px;background:#fff;padding:8px 12px;font:13px system-ui;border-radius:6px;box-shadow:0 1px 4px #0004}}</style>
-</head><body><div id="m"></div><div id="i"><b>routes_cyclist&running · {name}</b><br>{len(points):,} puntos GPS · {traces} trazas · {2*km:g} km<br><small>Trazas GPS © OpenStreetMap contributors (ODbL)</small></div>
+</head><body><div id="m"></div><div id="i"><b>routes_cyclist&running · {name}</b><br>{len(points):,} GPS points · {traces} traces · {2*km:g} km<br><small>GPS traces © OpenStreetMap contributors (ODbL)</small></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet.heat/0.2.0/leaflet-heat.js"></script>
 <script>
@@ -48,5 +48,5 @@ L.circleMarker([{lat},{lon}],{{radius:5,color:'#fff'}}).addTo(m).bindTooltip('{n
 L.rectangle([[{b[1]},{b[0]}],[{b[3]},{b[2]}]],{{color:'#fff',weight:1,fill:false,dashArray:'4'}}).addTo(m);
 </script></body></html>"""
 open(os.path.join(d, "heatmap.html"), "w").write(html)
-print(f"listo: {len(points)} puntos, {traces} trazas, {len(cells)} celdas de ~20 m")
+print(f"done: {len(points)} points, {traces} traces, {len(cells)} cells of ~20 m")
 print(f"mapa: out/osm-traces/{name}/heatmap.html")

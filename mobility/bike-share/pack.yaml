@@ -1,6 +1,6 @@
 id: mobility-bike-share
-name: "Movilidad · Bicicletas compartidas"
-description: "Bicicletas y e-bikes compartidas, con y sin estación, a 1 km, desde los feeds GBFS abiertos de cada operador (catálogo de MobilityData)."
+name: "Mobility · Shared bikes"
+description: "Docked and dockless shared bikes and e-bikes within 1 km, from the open GBFS feeds of each operator (found in the MobilityData catalogue)."
 version: 0.2.0
 author: planetai-packs (Tomas, Fab City)
 attribution: "GBFS feeds of each operator (MobilityData catalogue); © OpenStreetMap contributors"
@@ -9,9 +9,9 @@ domain: place
 requires: { node: ">=0.76.0" }
 needs: ["github.com/MobilityData/gbfs (systems.csv)", "nominatim.openstreetmap.org", "each operator's GBFS host", "overpass.private.coffee"]
 env:
-  - "# Movilidad · Bicicletas compartidas: radio en metros alrededor del nodo"
+  - "# Mobility · Shared bikes: radius in metres around the node"
   - "BIKESHARE_RADIUS_M=1000"
-  - "# Movilidad compartida: feeds GBFS separados por coma (vacio = buscarlos solos)"
+  - "# Shared mobility: GBFS feeds, comma-separated (empty = find them automatically)"
   - "GBFS_URLS="
 
 sections:
@@ -22,7 +22,7 @@ sections:
     wall: true
     note: { en: "Docked and dockless shared bikes and e-bikes within 1 km, from the open GBFS feeds of each operator (found in the MobilityData catalogue).", id: "Docked and dockless shared bikes and e-bikes within 1 km, from the open GBFS feeds of each operator (found in the MobilityData catalogue).", es: "Bicicletas y e-bikes compartidas, con y sin estación, a 1 km, desde los feeds GBFS abiertos de cada operador (catálogo de MobilityData)." }
     readouts:
-      - { metric: vehicles_available_now, sensor_id: bike-share-gbfs, unit: "bicis", dp: 0, label: { en: "bikes available now", id: "bikes available now", es: "bicis disponibles ahora" } }
-      - { metric: stations_near, sensor_id: bike-share-gbfs, unit: "estaciones", dp: 0, label: { en: "stations within 1 km", id: "stations within 1 km", es: "estaciones a 1 km" } }
-      - { metric: vehicles_free_floating_now, sensor_id: bike-share-gbfs, unit: "bicis", dp: 0, label: { en: "dockless bikes now", id: "dockless bikes now", es: "bicis sin estación ahora" } }
-      - { metric: operators_near, sensor_id: bike-share-gbfs, unit: "operadores", dp: 0, label: { en: "operators", id: "operators", es: "operadores" } }
+      - { metric: vehicles_available_now, sensor_id: bike-share-gbfs, unit: "bikes", dp: 0, label: { en: "bikes available now", id: "bikes available now", es: "bicis disponibles ahora" } }
+      - { metric: stations_near, sensor_id: bike-share-gbfs, unit: "stations", dp: 0, label: { en: "stations within 1 km", id: "stations within 1 km", es: "estaciones a 1 km" } }
+      - { metric: vehicles_free_floating_now, sensor_id: bike-share-gbfs, unit: "bikes", dp: 0, label: { en: "dockless bikes now", id: "dockless bikes now", es: "bicis sin estación ahora" } }
+      - { metric: operators_near, sensor_id: bike-share-gbfs, unit: "operators", dp: 0, label: { en: "operators", id: "operators", es: "operadores" } }

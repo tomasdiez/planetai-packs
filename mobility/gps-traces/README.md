@@ -1,9 +1,10 @@
-# osm-traces
+# routes_cyclist&running (osm-traces)
 
-Mapa de calor de las trazas GPS publicas que la gente sube a OpenStreetMap (corredores, ciclistas, caminantes y otros) alrededor del nodo.
+Heatmap of the public GPS traces people upload to OpenStreetMap (runners, cyclists, walkers and others) around the node.
 
-- `planetai run osm-traces heatmap` descarga los puntos y escribe `out/osm-traces/<nodo>/heatmap.html`.
-- El adapter solo lee el resumen guardado y entrega tres numeros al nodo: puntos, trazas y puntos por km2.
-- Fuente: API publica de OpenStreetMap (`/api/0.6/trackpoints`). Licencia ODbL 1.0, atribucion obligatoria.
-- No hay umbrales ni alertas. Las trazas no dicen si son de correr, pedalear o caminar.
-- Ajustes: `OSMTR_RADIUS_KM` (3) y `OSMTR_PAGES` (40).
+- `planetai run osm-traces heatmap` downloads the points and writes `out/osm-traces/<node>/heatmap.html`.
+- The adapter only reads the saved summary and hands the node three numbers: points, traces and points per km².
+- Source: the public OpenStreetMap API (`/api/0.6/trackpoints`). Licence ODbL 1.0, attribution required.
+- No thresholds or alerts. Traces do not say whether they come from running, cycling or walking.
+- Settings: `OSMTR_RADIUS_KM` (3) and `OSMTR_PAGES` (40).
+- The installer also draws the busiest cells in **Place → Map → Your maps** (`tools/draw_traces.py`).
