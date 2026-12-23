@@ -64,7 +64,9 @@ planetai run mobility refresh status
 
 The first line fetches what is due, the second fetches the modes you name, and the third tells you how each one is doing.
 
-To put the layers in Place → Map → Your maps, or take them off again:
+Each mode with something to show gets its own map in Place → Map → Your maps. The node has six colours, so with many modes on, some share one. The pack draws it after the first fetch and draws it again when the data changes, so there is nothing to run or schedule. You see these maps on a screen that is unlocked in Set up. If you delete one there, the pack leaves it deleted. Your own drawings are better on a map of your own, because a new drawing replaces the whole map.
+
+To draw them by hand, or take them all away and keep them away:
 
 ```bash
 planetai run mobility draw

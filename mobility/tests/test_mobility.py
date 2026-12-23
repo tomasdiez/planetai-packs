@@ -11,6 +11,7 @@ import pytest
 
 PACK = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(PACK))
+import draw as D  # noqa: E402
 import mobility_base as B  # noqa: E402
 import mobility_catalogue as C  # noqa: E402
 import mobility_osm as O  # noqa: E402
@@ -30,6 +31,7 @@ def node(monkeypatch, tmp_path):
         monkeypatch.delenv(B.setting(name, mode), raising=False)
     monkeypatch.setattr(B, "get", lambda url, **kw: pytest.fail(f"a test went to the network: {url}"))
     monkeypatch.setattr(O.time, "sleep", lambda s: None)
+    monkeypatch.delenv("ADMIN_TOKEN", raising=False)
     T._net.clear()
 
 
@@ -240,3 +242,109 @@ def test_a_mode_switched_off_is_not_fetched(monkeypatch):
     monkeypatch.setenv("MOBILITY_AIR", "0")
     monkeypatch.setenv("MOBILITY_WALKING_M", "0")
     assert not {"air", "walking"} & {name for name, _ in F.all_due()}
+
+
+# ---- the maps in Place ----------------------------------------------------------------------------------------------
+
+class Maps:
+    """The node's /place/maps, in memory."""
+    def __init__(self):
+        self.maps, self.last, self.down = {}, 0, False
+
+    def __call__(self, method, path, body=None):
+        if method == "GET":
+            return {"maps": [{"id": i, "name": m["name"]} for i, m in self.maps.items()], "palette": {str(i): "" for i in range(1, 7)}}
+        if path == "/place/maps":
+            self.last += 1
+            self.maps[self.last] = {"name": body["name"], "marks": []}
+            return {"map": {"id": self.last}}
+        ident = int(path.split("/")[3].split("?")[0])
+        if method == "DELETE":
+            return self.maps.pop(ident)
+        if self.down:
+            raise OSError("the node went away")
+        self.maps[ident]["marks"].append(body)
+
+
+@pytest.fixture
+def maps(monkeypatch):
+    monkeypatch.setenv("ADMIN_TOKEN", "x")
+    monkeypatch.setattr(D, "call", Maps())
+    return D.call
+
+
+def found(name, *xs):
+    at = F.here(name, B.modes()[name])
+    B.save(F.state(name), {"osm": {"at": at, "features": [
+        {"geometry": {"type": "Point", "coordinates": [LON + x, LAT]}, "properties": {"kind": "a"}} for x in xs]}})
+
+
+def test_a_fetch_draws_its_map_and_only_a_change_draws_it_again(maps, monkeypatch):
+    monkeypatch.setitem(F.ENGINES, "osm", lambda mode, *at: {"metrics": {}, "features": [
+        {"geometry": {"type": "Point", "coordinates": [LON, LAT]}, "properties": {"kind": "a"}}]})
+    monkeypatch.setattr(F.time, "sleep", lambda s: None)
+    F.main(["cycling"])
+    assert [m["name"] for m in maps.maps.values()] == ["Mobility · Cycling"]
+    F.main(["cycling"])
+    assert list(maps.maps) == [1]
+    found("cycling", 0, 0.001)
+    D.auto()
+    assert list(maps.maps) == [2] and len(maps.maps[2]["marks"]) == 2
+
+
+def test_modes_do_not_all_start_with_the_same_colour(maps):
+    for name in ("walking", "running", "cycling"):
+        found(name, 0)
+    D.auto()
+    assert len({m["marks"][0]["properties"]["colour"] for m in maps.maps.values()}) == 3
+
+
+def test_a_map_taken_away_stays_away_until_it_is_drawn_by_hand(maps):
+    found("cycling", 0)
+    D.auto()
+    maps.maps.clear()
+    found("cycling", 0.001)
+    D.auto()
+    assert not maps.maps
+    D.main(["cycling"])
+    assert len(maps.maps) == 1
+    D.main(["--remove"])
+    found("cycling", 0.002)
+    found("rail", 0)
+    D.auto()
+    assert not maps.maps
+
+
+def test_a_mode_switched_off_or_with_nothing_left_loses_its_map(maps, monkeypatch):
+    found("cycling", 0)
+    found("rail", 0)
+    D.auto()
+    found("rail")
+    monkeypatch.setenv(B.setting("cycling", B.modes()["cycling"]), "0")
+    D.auto()
+    assert not maps.maps
+
+
+def test_a_map_cut_short_keeps_the_old_one_and_leaves_nothing_behind(maps):
+    maps.maps[99] = {"name": "Mobility · Cycling", "marks": []}      # somebody's own map, of the same name
+    maps.last = 99
+    found("cycling", 0)
+    D.auto()
+    maps.down = True
+    found("cycling", 0.001)
+    D.auto()
+    assert 100 in maps.maps
+    maps.down = False
+    D.auto()
+    assert list(maps.maps) == [99, 102]
+
+
+def test_a_first_map_cut_short_is_drawn_later(maps, capsys):
+    maps.down = True
+    found("cycling", 0)
+    D.auto()
+    maps.down = False
+    capsys.readouterr()
+    D.auto()
+    assert "not drawn" not in capsys.readouterr().out
+    assert [len(m["marks"]) for m in maps.maps.values()] == [1]

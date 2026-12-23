@@ -1,6 +1,7 @@
 """Which figures are due, and fetching them: every part of every mode has its own age, and a failure costs only that part."""
 import fcntl, os, sys, time
 
+import draw
 import mobility_base as B
 import mobility_osm, mobility_points, mobility_shared, mobility_transit  # noqa: E401
 
@@ -106,8 +107,10 @@ def main(args):
         todo = all_due() if quiet or not args else [(a, p) for a in args if B.radius(a, known[a]) for p in parts(known[a])]
         for name, engine in todo:
             print(line(name, engine, fetch(name, engine)), flush=True)
+            draw.auto([name])
             if engine == "osm":
                 time.sleep(2)                                        # Overpass is a shared, free service
         if not todo:
             print("nothing is due")
+        draw.auto()                                                  # a mode switched off, or one that couldn't be drawn before
 

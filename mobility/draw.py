@@ -1,12 +1,15 @@
 """Draw what the pack found in Place, Your maps: one map per mode.
 
+refresh.py calls auto() after each fetch, so the maps keep up with the data by themselves. By hand:
+
     planetai run mobility draw                    every mode with something to draw
     planetai run mobility draw cycling rail       these modes
-    planetai run mobility draw --remove           take the maps of this pack away
+    planetai run mobility draw --remove           take the maps of this pack away, and keep them away
 
-Drawing a mode again replaces its map. Only maps this script made are ever removed.
+Drawing a mode again replaces its map. Only maps this script made are ever removed. A map somebody deleted on the
+screen stays deleted until the mode is drawn by hand.
 """
-import json, math, os, sys, urllib.error, urllib.parse, urllib.request
+import fcntl, hashlib, json, math, os, sys, urllib.error, urllib.parse, urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -39,8 +42,8 @@ def ribbon(line, width=5.0, most=60):
     return {"type": "Polygon", "coordinates": [[*left, *right[::-1], left[0]]]}
 
 
-def marks(features, colours):
-    """The pack's features as the node's marks: one colour for each kind."""
+def marks(features, colours, first=0):
+    """The pack's features as the node's marks: one colour for each kind, counting from the mode's own colour."""
     kinds = sorted({f["properties"].get("kind", "") for f in features})
     for f in sorted(features, key=lambda f: -len(f["geometry"]["coordinates"]))[:MOST]:      # the longest lines first
         g, p = f["geometry"], f["properties"]
@@ -51,51 +54,106 @@ def marks(features, colours):
             g = ribbon(g["coordinates"])
         note = " · ".join(str(x) for x in (p.get("kind", "").replace("_", " "), p.get("name")) if x)[:480]
         yield {"type": "Feature", "geometry": g,
-               "properties": {"kind": what, "note": note, "colour": colours[kinds.index(p.get("kind", "")) % len(colours)]}}
+               "properties": {"kind": what, "note": note, "colour": colours[(first + kinds.index(p.get("kind", ""))) % len(colours)]}}
 
 
-def remove(known):
-    """Delete the map with the id this script wrote down, if it is still there under the same name."""
-    there = {m["id"]: m["name"] for m in call("GET", "/place/maps")["maps"]}
-    if there.get(known["id"]) == known["name"]:
-        call("DELETE", f"/place/maps/{known['id']}?" + urllib.parse.urlencode({"confirm": known["name"], "actor": ACTOR}))
+def remove(there, ident, name):
+    """Delete a map by the id this script wrote down, if it is still there under the same name."""
+    if there.get(ident) == name:
+        call("DELETE", f"/place/maps/{ident}?" + urllib.parse.urlencode({"confirm": name, "actor": ACTOR}))
+        del there[ident]
+
+
+def post(ident, todo):
+    """Put the marks on a map. The node may refuse one, a street that crosses itself for example; the rest go on."""
+    refused = 0
+    for mark in todo:
+        try:
+            call("POST", f"/place/maps/{ident}/marks", {**mark, "actor": ACTOR})
+        except urllib.error.HTTPError as e:
+            if e.code != 422:
+                raise
+            refused += 1
+    return refused
+
+
+def draw(names, by_hand):
+    """Bring the maps of these modes up to date, and say what changed.
+
+    drawn.json holds for each mode the map's id, its name and a fingerprint of what is on it. `half` is a map that was
+    being drawn: one found there later was never finished, and goes."""
+    book, modes = B.out("drawn.json"), B.modes()
+    B.out().mkdir(parents=True, exist_ok=True)
+    with open(B.out(".draw.lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        drawn, got = B.load(book, {}), call("GET", "/place/maps")
+        there, colours = {m["id"]: m["name"] for m in got["maps"]}, sorted(int(k) for k in got["palette"])
+        for name in names:
+            old, title = drawn.get(name, {}), f"Mobility · {modes[name]['title']['en']}"
+            if not by_hand and old and old.get("id") not in there:
+                continue                                             # somebody took it away
+            at = [*B.place(), B.radius(name, modes[name])]
+            held = [p for p in B.load(B.out("state", f"{name}.json"), {}).values() if p.get("at") == at]
+            if at[2] and not held:
+                if by_hand:
+                    print(f"{name:<17}not fetched yet")
+                continue                                             # what is drawn stays until there is something newer
+            todo = list(marks([f for p in held for f in p.get("features", [])], colours, list(modes).index(name))) if at[2] else []
+            if not todo:
+                if old.get("id") in there:
+                    remove(there, old["id"], old["name"])
+                    print(f"{name:<17}map taken away, nothing to draw")
+                elif by_hand:
+                    print(f"{name:<17}nothing to draw")
+                drawn.pop(name, None)
+                B.save(book, drawn)
+                continue
+            mark = hashlib.sha256(json.dumps([title, todo], sort_keys=True).encode()).hexdigest()[:16]
+            if not by_hand and old.get("mark") == mark:
+                continue
+            if old.get("half"):
+                remove(there, old["half"], title)
+            new = call("POST", "/place/maps", {"name": title, "actor": ACTOR})["map"]["id"]
+            drawn[name] = {**old, "id": old.get("id", new), "name": old.get("name", title), "half": new}
+            B.save(book, drawn)
+            refused = post(new, todo)
+            drawn[name] = {"id": new, "name": title, "mark": mark}
+            B.save(book, drawn)
+            if old:
+                remove(there, old["id"], old["name"])
+            print(f"{name:<17}{len(todo) - refused} marks drawn" + (f", {refused} refused by the node" if refused else ""), flush=True)
+
+
+def auto(names=None):
+    """After a fetch. A map that can't be drawn now is drawn after the next one, and never stops the figures."""
+    if not os.getenv("ADMIN_TOKEN"):
+        return
+    try:
+        draw(names or list(B.modes()), by_hand=False)
+    except Exception as e:
+        print(f"the maps were not drawn: {e!r}", flush=True)
+
+
+def take_away():
+    """Every mode gets a line with no map behind it, which auto() reads as: somebody took it away."""
+    with open(B.out(".draw.lock"), "w") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        drawn, there = B.load(B.out("drawn.json"), {}), {m["id"]: m["name"] for m in call("GET", "/place/maps")["maps"]}
+        for known in drawn.values():
+            remove(there, known.get("id"), known.get("name"))
+            remove(there, known.get("half"), known.get("name"))
+        B.save(B.out("drawn.json"), {name: {"id": None, "name": ""} for name in B.modes()})
 
 
 def main(args):
-    book, modes = B.out("drawn.json"), B.modes()
-    drawn = B.load(book, {})
     if args == ["--remove"]:
-        for name in list(drawn):
-            remove(drawn[name])
-            del drawn[name]
-            B.save(book, drawn)
-        return print("the maps of this pack are gone")
+        take_away()
+        return print("the maps of this pack are gone; `planetai run mobility draw` brings them back")
+    modes = B.modes()
     wrong = [a for a in args if a not in modes]
     if wrong:
         sys.exit(f"no such mode: {', '.join(wrong)}. The modes are: {', '.join(modes)}")
-    palette = call("GET", "/place/maps")["palette"]
-    colours = sorted(int(k) for k in palette)
-    for name in args or modes:
-        at = [*B.place(), B.radius(name, modes[name])]
-        held = B.load(B.out("state", f"{name}.json"), {})
-        features = [f for p in held.values() if p.get("at") == at for f in p.get("features", [])]
-        if not features or not at[2]:
-            print(f"{name:<17}nothing to draw")
-            continue
-        old, title = drawn.get(name), f"Mobility · {modes[name]['title']['en']}"
-        new = call("POST", "/place/maps", {"name": title, "actor": ACTOR})["map"]
-        drawn[name] = {"id": new["id"], "name": title}
-        B.save(book, drawn)
-        n = failed = 0
-        for mark in marks(features, colours):
-            try:
-                call("POST", f"/place/maps/{new['id']}/marks", {**mark, "actor": ACTOR})
-                n += 1
-            except urllib.error.HTTPError:
-                failed += 1
-        if old:
-            remove(old)
-        print(f"{name:<17}{n} marks" + (f", {failed} refused by the node" if failed else ""))
+    draw(args or list(modes), by_hand=True)
 
 
 if __name__ == "__main__":

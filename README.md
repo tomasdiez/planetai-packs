@@ -35,7 +35,7 @@ mobility/
   channels.yml           the figures and their units, written by tools/build.py
   adapter.py             hands the numbers to the node on every cycle (no network)
   refresh.py             fetches the data: `planetai run mobility refresh`
-  draw.py                draws the layers in Your maps: `planetai run mobility draw`
+  draw.py                draws the layers in Your maps after each fetch, or by hand with `planetai run mobility draw`
   mobility_*.py          one file per source, and the parts they share
   tests/
 tools/build.py           writes the two files above from modes.yml
