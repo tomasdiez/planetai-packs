@@ -56,6 +56,16 @@ def test_pack_yaml_says_what_modes_yml_says():
         assert (PACK / file).read_text(encoding="utf-8") == text, "run python3 tools/build.py"
 
 
+def test_every_figure_on_the_page_has_a_unit_and_every_group_a_title():
+    import yaml
+    sections = yaml.safe_load((PACK / "pack.yaml").read_text(encoding="utf-8"))["sections"]
+    assert len({s["id"] for s in sections}) == len(sections) == 6
+    for s in sections:
+        assert s["readouts"] and all(s["title"].get(k) for k in ("en", "es", "id"))
+        for r in s["readouts"]:
+            assert r["unit"] and all(r["label"].get(k) for k in ("en", "es", "id")), r["metric"]
+
+
 def test_a_radius_can_be_changed_switched_off_or_mistyped(monkeypatch):
     mode = B.modes()["walking"]
     for typed, metres in (("", 1500), ("800", 800), ("0", 0), ("far", 1500), ("inf", 1500), ("-5", 0)):

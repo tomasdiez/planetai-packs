@@ -19,9 +19,20 @@ BANDS = {
 }
 UNITS = (("_km_per_km2", "km/km²"), ("_per_km2", "per km²"), ("_pct", "%"), ("_ugm3", "µg/m³"), ("_km", "km"), ("_ha", "ha"), ("_m", "m"))
 
+# What a count counts. The node leaves out a whole group when one figure on it has no unit.
+COUNTS = {
+    "bike_parking_capacity": "spaces", "gps_points": "points", "schools": "schools", "crossings_per_school": "crossings",
+    "osm_stops_near": "stops", "weekday_departures_near": "departures", "osm_bus_stops": "stops", "frequent_stops_near": "stops",
+    "osm_stations": "stations", "osm_ferry_terminals": "terminals", "osm_bus_terminals": "terminals", "osm_train_routes": "routes",
+    "bike_parking_at_stations": "sites", "park_and_ride": "sites", "operators_near": "operators", "vehicles_available_now": "vehicles",
+    "osm_car_sharing_points": "points", "taxi_stands": "stands", "traffic_signals": "signals", "car_parks": "sites",
+    "charging_sites": "sites", "parcel_lockers": "lockers", "traffic_calming": "features", "tactile_paving": "places",
+    "no2_days_over_who": "days",
+}
+
 
 def unit(metric):
-    return next((u for end, u in UNITS if metric.endswith(end)), "")
+    return COUNTS.get(metric) or next((u for end, u in UNITS if metric.endswith(end)), "")
 
 
 def setting(name, mode):
@@ -45,6 +56,8 @@ def build():
         for r in mode["readouts"]:
             if r["metric"] not in metrics(doc, mode):
                 sys.exit(f"{name}: the readout {r['metric']} is not one of its figures")
+            if not unit(r["metric"]):
+                sys.exit(f"{name}: the readout {r['metric']} needs a unit, add it to COUNTS in tools/build.py")
     env += ["# Mobility: GTFS timetables of your own city (zip addresses, comma separated). Blank looks them up in the Mobility Database",
             "MOBILITY_GTFS_URLS=",
             "# Mobility: GBFS feeds of your own shared vehicles (gbfs.json addresses, comma separated). Blank looks them up in the MobilityData list",
